@@ -16,10 +16,16 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
-    """Write records as newline-delimited JSON (no trailing newline)."""
+    """Write records as newline-delimited JSON, one record per line.
+
+    Every record, including the last, is terminated by a newline so that a
+    later :func:`append_jsonl` on the same file starts on a fresh line instead
+    of being glued onto the final record. An empty *records* list produces an
+    empty file.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
-        "\n".join(json.dumps(r, ensure_ascii=False) for r in records),
+        "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records),
         encoding="utf-8",
     )
 
