@@ -7,12 +7,27 @@ from typing import Any
 
 
 def read_jsonl(path: Path) -> list[dict[str, Any]]:
-    """Return all non-empty lines of a JSONL file as parsed dicts."""
-    return [
-        json.loads(line)
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip()
-    ]
+    """Return all non-empty lines of a JSONL file as parsed dicts.
+
+    The file is decoded as ``utf-8-sig`` so a leading byte-order mark — what
+    Windows PowerShell 5.1 ``Out-File -Encoding utf8`` and Notepad's "UTF-8
+    with BOM" write — is dropped instead of making the first record
+    unparseable. A malformed record raises :class:`json.JSONDecodeError` whose
+    message starts with ``<path>:<line>:`` so the bad line can be found in a
+    file of thousands.
+    """
+    records: list[dict[str, Any]] = []
+    text = path.read_text(encoding="utf-8-sig")
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            records.append(json.loads(line))
+        except json.JSONDecodeError as exc:
+            raise json.JSONDecodeError(
+                f"{path}:{lineno}: {exc.msg}", exc.doc, exc.pos
+            ) from exc
+    return records
 
 
 def write_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
