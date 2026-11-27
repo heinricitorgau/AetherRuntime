@@ -35,12 +35,17 @@ def _require_keys(kind: str, profile_name: str, data: dict[str, Any], keys: set[
 
 
 def load_config(name: str) -> dict[str, Any]:
-    """Load `local_ai/config/<name>.json` with clear errors."""
+    """Load `local_ai/config/<name>.json` with clear errors.
+
+    Decoded as ``utf-8-sig`` so a file saved as "UTF-8 with BOM" (Windows
+    PowerShell 5.1 ``Out-File -Encoding utf8``, Notepad) loads instead of
+    failing with "Unexpected UTF-8 BOM".
+    """
     path = _config_path(name)
     if not path.exists():
         raise ConfigError(f"config file not found: {path}")
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
         raise ConfigError(f"invalid JSON in {path}: {exc}") from exc
     if not isinstance(data, dict):

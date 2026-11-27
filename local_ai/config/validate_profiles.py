@@ -48,7 +48,8 @@ def _load_json(name: str, issues: list[dict[str, str]]) -> dict[str, Any]:
         })
         return {}
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        # utf-8-sig: tolerate a leading BOM, as config_loader.load_config does.
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
         issues.append({
             "type": "invalid_json",
