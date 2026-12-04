@@ -23,6 +23,7 @@ import tempfile
 import threading
 import time
 import unittest
+import unittest.mock
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -310,6 +311,49 @@ class TestCRepairMaxRetries(unittest.TestCase):
         second_count = AlwaysCppHandler.shared_state["count"]
         delta = second_count - first_count
         self.assertEqual(delta, 1 + _effective_max_repair_retries())
+
+    def _post_c_request_count(self) -> tuple[int, int]:
+        """送一個 C 題請求，回傳 (HTTP 狀態碼, 這次打到 Ollama 的次數)。"""
+        AlwaysCppHandler.shared_state["count"] = 0
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.proxy_port}/v1/messages",
+            data=json.dumps(
+                {
+                    "model": "qwen2.5-coder:14b",
+                    "messages": [{"role": "user", "content": "請用 C 寫階乘 factorial 程式"}],
+                    "stream": False,
+                }
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                resp.read()
+                status = resp.status
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+        return status, AlwaysCppHandler.shared_state["count"]
+
+    def test_unparseable_retry_setting_falls_back_to_default(self):
+        """CLAW_MAX_REPAIR_RETRIES 打錯字時，請求不可失敗，應改用預設上限。"""
+        with unittest.mock.patch.dict(os.environ, {"CLAW_MAX_REPAIR_RETRIES": "two"}):
+            status, calls = self._post_c_request_count()
+        self.assertEqual(status, 200)
+        self.assertEqual(calls, 1 + proxy.DEFAULT_MAX_REPAIR_RETRIES)
+
+    def test_negative_retry_setting_means_no_repair(self):
+        """負值等同 0：只做初次呼叫、不修復。"""
+        with unittest.mock.patch.dict(os.environ, {"CLAW_MAX_REPAIR_RETRIES": "-3"}):
+            status, calls = self._post_c_request_count()
+        self.assertEqual(status, 200)
+        self.assertEqual(calls, 1)
+
+    def test_explicit_retry_setting_is_honoured(self):
+        with unittest.mock.patch.dict(os.environ, {"CLAW_MAX_REPAIR_RETRIES": " 2 "}):
+            status, calls = self._post_c_request_count()
+        self.assertEqual(status, 200)
+        self.assertEqual(calls, 3)
 
 
 # ────────────────────────────────────────────────────────────────────────────

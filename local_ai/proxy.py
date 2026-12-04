@@ -737,6 +737,26 @@ def _log_outbound_request(
     )
 
 
+def _max_repair_retries() -> int:
+    """Read CLAW_MAX_REPAIR_RETRIES; unparseable values fall back to the default.
+
+    Parsed per request, so a typo must not turn every C-repair request into a
+    500 — it degrades to DEFAULT_MAX_REPAIR_RETRIES, like the other CLAW_*
+    numeric settings. Negative values are clamped to 0 (no repair attempts).
+    """
+    raw = os.environ.get("CLAW_MAX_REPAIR_RETRIES", "").strip()
+    if not raw:
+        return DEFAULT_MAX_REPAIR_RETRIES
+    try:
+        return max(0, int(raw))
+    except ValueError:
+        sys.stderr.write(
+            f"[proxy] ignoring invalid CLAW_MAX_REPAIR_RETRIES={raw!r}; "
+            f"using {DEFAULT_MAX_REPAIR_RETRIES}\n"
+        )
+        return DEFAULT_MAX_REPAIR_RETRIES
+
+
 def _repair_c_response(
     user_text: str,
     oai_payload: dict,
@@ -746,7 +766,7 @@ def _repair_c_response(
 ) -> dict:
     repair_flow_start = time.monotonic()
     current_response = initial_response
-    max_attempts = int(os.environ.get("CLAW_MAX_REPAIR_RETRIES", str(DEFAULT_MAX_REPAIR_RETRIES)))
+    max_attempts = _max_repair_retries()
     best_response = current_response
     best_check = {"ok": False, "score": -1.0, "issues": [], "suggestions": []}
     sys.stderr.write(
@@ -1650,7 +1670,7 @@ def main() -> None:
     sys.stderr.write(f"[proxy] port: {port}\n")
     sys.stderr.write(f"[proxy] full timeout: {ollama_timeout}s\n")
     sys.stderr.write(f"[proxy] first-token timeout: {first_token_timeout}s\n")
-    sys.stderr.write(f"[proxy] retry count: {os.environ.get('CLAW_MAX_REPAIR_RETRIES', str(DEFAULT_MAX_REPAIR_RETRIES))}\n")
+    sys.stderr.write(f"[proxy] retry count: {_max_repair_retries()}\n")
     sys.stderr.write(f"[proxy] force non-stream: {str(os.environ.get('CLAW_FORCE_NON_STREAM', '') == '1').lower()}\n")
     if _DEBUG:
         sys.stderr.write("[proxy] debug: CLAW_DEBUG enabled\n")
