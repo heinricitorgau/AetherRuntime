@@ -38,6 +38,19 @@ _STRIP_TREE: frozenset[str] = frozenset({
     "nav", "header", "footer",
 })
 
+# Members of _STRIP_TREE that never have an end tag. They have no subtree, so
+# they must not open one: nothing would ever close it and the rest of the
+# document would be discarded.
+_VOID_STRIP: frozenset[str] = frozenset({"input"})
+
+# Block-level output tags; whitespace next to these is layout, not content
+_BLOCK = ("h1", "h2", "h3", "h4", "p", "pre", "ul", "ol", "li",
+          "table", "tr", "td", "th", "blockquote")
+_BLOCK_EDGE_RE = re.compile(
+    # Spaces just inside <pre> are indentation, so only its outside is trimmed.
+    rf" *(</?(?:{'|'.join(t for t in _BLOCK if t != 'pre')})>) *| +(<pre>)|(</pre>) +"
+)
+
 # Attributes kept per-tag (everything else stripped)
 _KEEP_ATTRS: dict[str, list[str]] = {
     "a":   ["href"],
@@ -55,6 +68,9 @@ class _Cleaner(HTMLParser):
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
 
+        if tag in _VOID_STRIP:
+            return
+
         # Inside a stripped subtree: only track nesting depth
         if self._strip_depth > 0:
             if tag in _STRIP_TREE:
@@ -63,6 +79,11 @@ class _Cleaner(HTMLParser):
 
         if tag in _STRIP_TREE:
             self._strip_depth += 1
+            return
+
+        if tag == "br":
+            # Not an output tag, but it separates words (and lines of code)
+            self.handle_data("\n")
             return
 
         if tag == "pre":
@@ -79,6 +100,9 @@ class _Cleaner(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
+
+        if tag in _VOID_STRIP:
+            return
 
         if self._strip_depth > 0:
             if tag in _STRIP_TREE:
@@ -98,7 +122,11 @@ class _Cleaner(HTMLParser):
             # Preserve all whitespace inside pre; escape for HTML safety
             self._out.append(html.escape(data))
         else:
-            text = " ".join(data.split())
+            # Collapse runs but keep a single leading/trailing space: it is the
+            # word boundary next to an inline tag ("use <em>free</em> here").
+            text = re.sub(r"\s+", " ", data)
+            if self._out and self._out[-1].endswith(" "):
+                text = text.lstrip(" ")
             if text:
                 self._out.append(html.escape(text))
 
@@ -108,13 +136,14 @@ class _Cleaner(HTMLParser):
 
 def _post_process(raw: str) -> str:
     """Remove empty tags and add whitespace for readability."""
+    raw = _BLOCK_EDGE_RE.sub(lambda m: m.group(1) or m.group(2) or m.group(3), raw)
+
     # Remove empty block elements
     for tag in ("p", "h1", "h2", "h3", "h4", "li", "td", "th", "blockquote"):
         raw = re.sub(rf"<{tag}>\s*</{tag}>", "", raw, flags=re.IGNORECASE)
 
     # Newline after closing block tags
-    for tag in ("h1", "h2", "h3", "h4", "p", "pre", "ul", "ol", "li",
-                "table", "tr", "td", "th", "blockquote"):
+    for tag in _BLOCK:
         raw = raw.replace(f"</{tag}>", f"</{tag}>\n")
         raw = raw.replace(f"<{tag}>", f"\n<{tag}>")
 
