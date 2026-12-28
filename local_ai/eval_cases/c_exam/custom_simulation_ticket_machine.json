@@ -1,0 +1,38 @@
+{
+  "id": "custom_simulation_ticket_machine",
+  "year": 2026,
+  "exam": "custom",
+  "points": 12,
+  "topic": "Simulation - Ticket Machine",
+  "difficulty": "easy",
+  "prompt": "Simulate a ticket machine. Read the ticket price, then read coin values one at a time until the inserted total reaches the price. Accept only coins of 1, 5, 10 and 50; print \"Rejected\" for any other value and do not count it. When enough money has been inserted, print the total and the change in the form shown below, then stop.\n\nTotal: 40\nChange: 5",
+  "required_features": [
+    "Loop until the total reaches the price",
+    "Reject invalid coins",
+    "Print the total and the change"
+  ],
+  "sample_input": "35 10 20 10 50",
+  "expected_behavior": {
+    "output_contains": [
+      "Rejected",
+      "Total: 70",
+      "Change: 35"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "while",
+      "if"
+    ]
+  }
+}

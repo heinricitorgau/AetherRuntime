@@ -47,3 +47,7 @@
 {"at": "2026-07-04T05:50:33+00:00", "action": "rag_md_export", "task_id": "2026_exam1_series_product", "path": "C:\\Users\\User\\OneDrive\\Desktop\\research-claw-code\\local_ai\\rag\\docs\\problems\\2026_exam1_series_product.md"}
 {"at": "2026-07-04T05:50:33+00:00", "action": "rag_md_export", "task_id": "2026_exam1_geometry_line_parabola", "path": "C:\\Users\\User\\OneDrive\\Desktop\\research-claw-code\\local_ai\\rag\\docs\\problems\\2026_exam1_geometry_line_parabola.md"}
 {"at": "2026-07-04T05:50:33+00:00", "action": "rag_md_export", "task_id": "2026_exam1_poker_match", "path": "C:\\Users\\User\\OneDrive\\Desktop\\research-claw-code\\local_ai\\rag\\docs\\problems\\2026_exam1_poker_match.md"}
+{"at": "2026-12-28T23:45:34+00:00", "action": "remove_unlicensed", "task_id": "2026_exam1_geometry_line_parabola", "path": "local_ai/corpus/raw/2026_exam1_geometry_line_parabola.json"}
+{"at": "2026-12-28T23:45:34+00:00", "action": "remove_unlicensed", "task_id": "2026_exam1_pattern_diamond", "path": "local_ai/corpus/raw/2026_exam1_pattern_diamond.json"}
+{"at": "2026-12-28T23:45:34+00:00", "action": "remove_unlicensed", "task_id": "2026_exam1_poker_match", "path": "local_ai/corpus/raw/2026_exam1_poker_match.json"}
+{"at": "2026-12-28T23:45:34+00:00", "action": "remove_unlicensed", "task_id": "2026_exam1_series_product", "path": "local_ai/corpus/raw/2026_exam1_series_product.json"}

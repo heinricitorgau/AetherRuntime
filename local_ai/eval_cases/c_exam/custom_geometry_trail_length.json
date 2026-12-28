@@ -1,0 +1,38 @@
+{
+  "id": "custom_geometry_trail_length",
+  "year": 2026,
+  "exam": "custom",
+  "points": 14,
+  "topic": "Geometry - Trail Length",
+  "difficulty": "medium",
+  "prompt": "A hiking trail is a list of points joined by straight segments. Define a structure for a point, then write a program that reads the number of points n (2 <= n <= 100) and the x and y coordinates of each point. Print the total length of the trail and the length of its longest segment, each with 2 digits after the decimal point.",
+  "required_features": [
+    "Define a point structure",
+    "Store the points in an array",
+    "Track the longest segment"
+  ],
+  "sample_input": "4 0 0 3 4 3 10 11 10",
+  "expected_behavior": {
+    "output_contains": [
+      "19.00",
+      "8.00"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "struct",
+      "sqrt",
+      "for"
+    ]
+  }
+}

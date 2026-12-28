@@ -4,7 +4,7 @@
 
 ## 檔案
 
-- `local_ai/eval_cases/c_exam/`: 19 個 eval case JSON，總分 362 分
+- `local_ai/eval_cases/c_exam/`: 19 個考題改寫 case（總分 362 分），另有 9 個自編 case（`custom_*`，總分 118 分）
 - `local_ai/eval_runner.py`: Python 標準庫 eval runner
 - `local_ai/run_eval.sh`: Bash launcher
 - `README.md`、`local_ai/README.md`: 使用說明

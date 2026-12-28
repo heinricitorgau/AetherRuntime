@@ -1,0 +1,36 @@
+{
+  "id": "custom_geometry_rect_overlap",
+  "year": 2026,
+  "exam": "custom",
+  "points": 14,
+  "topic": "Geometry - Rectangle Overlap",
+  "difficulty": "medium",
+  "prompt": "Define a structure for an axis-aligned rectangle that stores its left, bottom, right and top coordinates as doubles. Write a function that receives two rectangles and returns the area they share, or 0 when they do not overlap. Write main to read the four coordinates of each rectangle and print the shared area with 2 digits after the decimal point.",
+  "required_features": [
+    "Define a rectangle structure",
+    "Return 0 when the rectangles do not overlap",
+    "Print 2 digits after the decimal point"
+  ],
+  "sample_input": "0 0 4 3 2 1 6 5",
+  "expected_behavior": {
+    "output_contains": [
+      "4.00"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "struct",
+      "double"
+    ]
+  }
+}

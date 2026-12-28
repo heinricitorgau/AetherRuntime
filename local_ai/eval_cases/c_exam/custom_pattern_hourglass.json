@@ -1,0 +1,37 @@
+{
+  "id": "custom_pattern_hourglass",
+  "year": 2026,
+  "exam": "custom",
+  "points": 12,
+  "topic": "Pattern Generation - Hourglass",
+  "difficulty": "medium",
+  "prompt": "Write a program that reads an integer n (1 <= n <= 9) and prints a number hourglass. The rows count down from n to 1 and then back up to n. The row for digit d starts with n-d spaces followed by the digit d printed 2d-1 times.\n\nExample with n=3:\n33333\n 222\n  1\n 222\n33333",
+  "required_features": [
+    "Read integer n",
+    "Print the shrinking half and then the growing half",
+    "Print the middle row only once"
+  ],
+  "sample_input": "4",
+  "expected_behavior": {
+    "output_contains": [
+      "4444444",
+      "33333",
+      "222"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "for"
+    ]
+  }
+}

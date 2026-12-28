@@ -1,0 +1,37 @@
+{
+  "id": "custom_simulation_grid_robot",
+  "year": 2026,
+  "exam": "custom",
+  "points": 16,
+  "topic": "Simulation - Grid Robot",
+  "difficulty": "medium",
+  "prompt": "A robot starts at (0, 0) facing north. Read one string of at most 100 commands: 'F' moves one step forward, 'L' turns left and 'R' turns right without moving. North increases y and east increases x. After the last command, print the final position and the direction (N, E, S or W) in this form:\n\nPosition: 1 0\nFacing: E",
+  "required_features": [
+    "Read the command string",
+    "Track the direction while turning",
+    "Print the final position and direction"
+  ],
+  "sample_input": "FFRFFLFL",
+  "expected_behavior": {
+    "output_contains": [
+      "Position: 2 3",
+      "Facing: W"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "for",
+      "char"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+The volume of water in a tank filled to depth h is V(h) = h^3 + 2h. Write a function for V and a function that uses bisection to find the depth for a given volume v (0 < v <= 1000), searching between 0 and 10 until the interval is shorter than 0.000001. Write main to read v and print the depth with 4 digits after the decimal point.
