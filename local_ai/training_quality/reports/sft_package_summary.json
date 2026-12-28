@@ -1,14 +1,13 @@
 {
-  "timestamp": "2026-05-14T11:34:53+00:00",
+  "timestamp": "2026-12-28T23:46:14+00:00",
   "input": "local_ai\\training_quality\\reports\\semantic_accepted_filled.jsonl",
   "strip_fences": false,
   "records": {
-    "total": 41,
-    "packaged": 41,
+    "total": 16,
+    "packaged": 16,
     "skipped": 0,
     "by_type": {
-      "code_generation": 16,
-      "concept_summary": 25
+      "code_generation": 16
     }
   },
   "validation_issues": [],

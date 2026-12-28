@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-05-20T19:30:25+00:00",
-  "ready_for_sft": true,
+  "timestamp": "2026-12-28T23:46:14+00:00",
+  "ready_for_sft": false,
   "dataset_checks": {
-    "passed": true,
+    "passed": false,
     "checks": {
       "semantic_accepted_filled.jsonl": {
         "passed": true,
@@ -22,16 +22,16 @@
       },
       "_count_source": "sft_package_summary.json",
       "total_records": {
-        "passed": true,
-        "detail": "41 (need >= 40)"
+        "passed": false,
+        "detail": "16 (need >= 40)"
       },
       "code_generation": {
         "passed": true,
         "detail": "16 (need >= 16)"
       },
       "concept_summary": {
-        "passed": true,
-        "detail": "25 (need >= 25)"
+        "passed": false,
+        "detail": "0 (need >= 25)"
       }
     }
   },
