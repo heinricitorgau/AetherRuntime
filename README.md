@@ -8,6 +8,36 @@
 
 > Offline benchmarking and LoRA training infrastructure for evaluating local coding models (the research-claw-code project).
 
+## Project origin and my contributions
+
+This repository is a fork of [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code).
+As of commit `8c4806e` its history holds 730 commits: 635 from upstream (up to
+`9461522`, 2026-04-08) and 95 of mine, all made after that point under the names
+`heinricitorgau`, `Heinrici Torgau` and `KAO,EN-TSAI`.
+
+**Provided by upstream**
+
+- `rust/`: the `claw` CLI workspace
+- `src/`: the early Python port, and its test `tests/test_porting_workspace.py`
+- `.github/`, `Containerfile`, `install.sh`, `docs/container.md`
+- The original `USAGE.md`, `PARITY.md`, `PHILOSOPHY.md` and `ROADMAP.md`
+
+**Added by me**
+
+- `local_ai/`: the whole directory (offline bundle and proxy, benchmarks, corpus
+  and ingest pipelines, RAG, LoRA training and model / adapter governance)
+- `tests/local_ai/` and `tests/test_experimental_hardening*.py`
+- `docs/`: the user manual, research, architecture and prompt documents
+
+I also made small changes to upstream code: three commits touch the Rust sources
+(`1bdd4b9`, `3f6c9c1`, `eba5bed`), and a few touch `src/`.
+
+To check these numbers: `git shortlog -sn 8c4806e` and
+`git log --format='%h %an %s' -- <path>`.
+
+The project is under the MIT License; [`LICENSE`](./LICENSE) keeps the upstream
+copyright notice alongside mine.
+
 ## Quick Demo
 
 ```bash
