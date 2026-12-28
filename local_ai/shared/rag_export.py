@@ -56,12 +56,26 @@ def export_problems(
 
     Skips entries with empty prompts. Set rebuild_index=False in tests to keep
     the real index untouched.
+
+    Raises ValueError, before writing anything, when two *different* ids in
+    the batch map to the same file name -- e.g. ``"a b"`` and ``"a/b"`` both
+    sanitize to ``a_b.md``, and ``"T1"`` / ``"t1"`` are one file on the
+    case-insensitive Windows filesystem this runs on. Without the check the
+    second prompt silently overwrote the first, and the callers' audit logs
+    recorded two problems exported to a path that held only one of them.
+    The same id repeated is still an idempotent overwrite.
     """
-    written = [
-        export_problem_md(pid, text, docs_dir=docs_dir)
-        for pid, text in problems
-        if (text or "").strip()
-    ]
+    exportable = [(pid, text) for pid, text in problems if (text or "").strip()]
+    owners: dict[str, str] = {}
+    for pid, _text in exportable:
+        key = safe_filename(pid).casefold()
+        if key in owners and owners[key] != pid:
+            raise ValueError(
+                f"problem ids {owners[key]!r} and {pid!r} both export to "
+                f"{safe_filename(pid)!r}; rename one so neither prompt is lost"
+            )
+        owners.setdefault(key, pid)
+    written = [export_problem_md(pid, text, docs_dir=docs_dir) for pid, text in exportable]
     if written and rebuild_index:
         build_index()
     return written
@@ -95,6 +109,13 @@ def _self_test() -> bool:
         rewritten = export_problem_md("t1", "Updated text.", docs_dir=docs)
         check("overwrite is idempotent by id",
               rewritten.read_text(encoding="utf-8") == "Updated text.\n")
+        try:
+            export_problems([("x y", "A"), ("x/y", "B")], docs_dir=docs, rebuild_index=False)
+            collided = False
+        except ValueError:
+            collided = True
+        check("refuses two ids that share a file name",
+              collided and not (docs / "x_y.md").exists())
 
     print(f"[rag-export] self-test {'ok' if ok else 'FAIL'}")
     return ok
