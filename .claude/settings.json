@@ -11,7 +11,6 @@
       "Bash(python _diagnose_compile.py)",
       "Bash(cd \"/tmp\")",
       "Bash(echo '#include <stdio.h>\\\\nint main\\(\\){printf\\(\"hello\\\\\\\\n\"\\);return 0;}')",
-      "Bash(\"/c/msys64/ucrt64/bin/gcc\" -std=c99 -o test test.c)",
       "Bash(./test)",
       "Bash(echo '#include <stdio.h>')",
       "Bash(echo 'int main\\(\\){printf\\(\"ok\\\\n\"\\);return 0;}')",

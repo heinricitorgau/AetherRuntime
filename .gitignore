@@ -8,6 +8,7 @@ archive/
 .claude/sessions/
 .claude/worktrees/
 .claw/
+.port_sessions/
 local_ai/runtime/
 
 # Local/offline runtime bundles

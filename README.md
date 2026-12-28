@@ -323,7 +323,7 @@ which covers:
 ## Documentation guide
 
 - [`docs/USER_MANUAL.md`](./docs/USER_MANUAL.md): the full user manual (deployment, day-to-day use, importing questions, evaluation)
-- [`usage.txt`](./usage.txt): the shortest offline usage notes
+- [`docs/usage.txt`](./docs/usage.txt): the shortest offline usage notes
 - [`USAGE.md`](./USAGE.md): using the `claw` CLI and the Rust workspace
 - [`local_ai/README.md`](./local_ai/README.md): offline bundle details, architecture and troubleshooting
 - [`rust/README.md`](./rust/README.md): the Rust workspace, how its crates divide the work, and where to start developing

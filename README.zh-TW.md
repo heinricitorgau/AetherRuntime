@@ -244,7 +244,7 @@ Agent 與自動化的 prompt 應該使用目前的治理狀態：
 ## 文件導覽
 
 - [`docs/USER_MANUAL.md`](./docs/USER_MANUAL.md)：完整使用手冊（部署、日常使用、題目匯入、評測）
-- [`usage.txt`](./usage.txt)：最短版離線使用說明
+- [`docs/usage.txt`](./docs/usage.txt)：最短版離線使用說明
 - [`USAGE.md`](./USAGE.md)：`claw` CLI 與 Rust workspace 用法
 - [`local_ai/README.md`](./local_ai/README.md)：離線 bundle 細節、架構與疑難排解
 - [`rust/README.md`](./rust/README.md)：Rust workspace、crate 分工與開發入口
