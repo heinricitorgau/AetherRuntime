@@ -17,7 +17,7 @@
 - `c-exam1-programming-2024.pdf`: 3 cases
 - `c-midterm-programming-2025.pdf`: 4 cases
 
-工作區內檔名帶有 `拷貝` 後綴，但內容已對應上述來源。
+這些 PDF 未取得公開授權，已從 repo 移除；此處只記錄 case 的出處。
 
 ## 使用
 

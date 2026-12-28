@@ -3,7 +3,7 @@
     "path": "local_ai/training_quality/reports/sft_chatml.jsonl",
     "format": "chatml",
     "type": "sft",
-    "records": 41
+    "records": 16
   },
   "c_exam_test_2025": {
     "path": "local_ai/ingest/output/training/splits/test_code_generation.jsonl",

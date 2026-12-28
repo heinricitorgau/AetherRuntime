@@ -9,6 +9,14 @@ archive/
 .claude/worktrees/
 .claw/
 .port_sessions/
+
+# Exam papers and text extracted from them: not licensed for publication
+pdf_files/
+c-*-programming-*.pdf
+local_ai/ingest/output/**/*.html
+local_ai/ingest/output/**/*.chunks.json
+local_ai/ingest/output/**/pdf_chunks.jsonl
+local_ai/ingest/output/**/*_concept_summary.jsonl
 local_ai/runtime/
 
 # Local/offline runtime bundles
