@@ -7,6 +7,13 @@
 > **Before fine-tuning, read the [Known Issues](#known-issues) section.**
 > At least 9 records have confirmed quality problems.
 
+> **2026-12-29: exam text removed.** The exam PDFs were not licensed for
+> publication, so the PDFs, their HTML / chunk extracts and all 25 `pdf_chunk`
+> (`concept_summary`) records are gone from this repository. The SFT files now
+> hold the 16 `code_generation` records only. The figures below describe
+> the original 41-record v1.2 corpus and are kept as history. The SFT readiness
+> check now fails (16 records, 40 needed), so this set is not ready for training.
+
 ---
 
 ## Quick Summary

@@ -1,0 +1,1 @@
+Write a program that reads the number of rows and columns of a floor and prints its tiles. Number rows and columns from 0. The tile at row r and column c depends on (r + c) % 3: 0 is '.', 1 is '+', and 2 is '#'. Print one row per line without spaces.

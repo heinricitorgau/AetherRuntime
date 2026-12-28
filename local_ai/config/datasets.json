@@ -3,7 +3,7 @@
     "path": "local_ai/training_quality/reports/sft_chatml.jsonl",
     "format": "chatml",
     "type": "sft",
-    "records": 41
+    "records": 16
   },
   "c_exam_test_2025": {
     "path": "local_ai/ingest/output/training/splits/test_code_generation.jsonl",
@@ -15,12 +15,12 @@
     "format": "jsonl",
     "type": "benchmark"
   },
-  "c_exam_2026": {
-    "path": "local_ai/ingest/output/training/splits/c_exam_2026_code_generation.jsonl",
+  "custom_c_v1": {
+    "path": "local_ai/ingest/output/training/splits/custom_c_v1_code_generation.jsonl",
     "format": "jsonl",
     "type": "benchmark",
     "records": 9,
-    "note": "2026 exam1+exam2 problems (zh->en); no reference solutions — model-generated answers scored against expected_tokens"
+    "note": "Self-written problems replacing the unlicensed 2026 exam set (not comparable with c_exam_2026 results); no reference solutions — model-generated answers scored against expected_tokens"
   },
   "retry_sft_v1": {
     "path": "local_ai/analysis/reports/retry_sft_chatml.jsonl",

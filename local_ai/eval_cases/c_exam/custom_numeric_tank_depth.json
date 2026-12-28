@@ -1,0 +1,36 @@
+{
+  "id": "custom_numeric_tank_depth",
+  "year": 2026,
+  "exam": "custom",
+  "points": 16,
+  "topic": "Numerical Methods - Bisection",
+  "difficulty": "hard",
+  "prompt": "The volume of water in a tank filled to depth h is V(h) = h^3 + 2h. Write a function for V and a function that uses bisection to find the depth for a given volume v (0 < v <= 1000), searching between 0 and 10 until the interval is shorter than 0.000001. Write main to read v and print the depth with 4 digits after the decimal point.",
+  "required_features": [
+    "Write a function for the volume",
+    "Halve the search interval in a loop",
+    "Print 4 digits after the decimal point"
+  ],
+  "sample_input": "33",
+  "expected_behavior": {
+    "output_contains": [
+      "3.0000"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "while",
+      "double"
+    ]
+  }
+}

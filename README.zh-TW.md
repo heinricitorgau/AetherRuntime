@@ -8,6 +8,31 @@
 
 > 用來評測本機程式碼模型的離線 benchmark 與 LoRA 訓練基礎設施（research-claw-code 專案）。
 
+## 專案來源與我的貢獻
+
+這個 repo 是 [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) 的 fork。
+截至 commit `8c4806e`，歷史共有 730 個 commit：635 個來自上游（到 2026-04-08 的 `9461522` 為止），
+95 個是我在那之後提交的，作者名稱為 `heinricitorgau`、`Heinrici Torgau` 與 `KAO,EN-TSAI`。
+
+**上游提供**
+
+- `rust/`：`claw` CLI workspace
+- `src/`：早期 Python port，以及對應的測試 `tests/test_porting_workspace.py`
+- `.github/`、`Containerfile`、`install.sh`、`docs/container.md`
+- `USAGE.md`、`PARITY.md`、`PHILOSOPHY.md`、`ROADMAP.md` 的原始版本
+
+**我新增**
+
+- `local_ai/`：整個目錄（離線 bundle 與 proxy、benchmark、corpus 與 ingest 流程、RAG、LoRA 訓練、模型與 adapter 治理）
+- `tests/local_ai/` 與 `tests/test_experimental_hardening*.py`
+- `docs/`：使用手冊、研究、架構與 prompt 文件
+
+我也對上游程式碼做過小幅修改：三個 commit 改到 Rust 原始碼（`1bdd4b9`、`3f6c9c1`、`eba5bed`），另有少數改到 `src/`。
+
+驗證方式：`git shortlog -sn 8c4806e`，以及 `git log --format='%h %an %s' -- <路徑>`。
+
+本專案採用 MIT License；[`LICENSE`](./LICENSE) 同時保留上游與我的著作權聲明。
+
 ## 快速展示
 
 ```bash
@@ -219,7 +244,7 @@ Agent 與自動化的 prompt 應該使用目前的治理狀態：
 ## 文件導覽
 
 - [`docs/USER_MANUAL.md`](./docs/USER_MANUAL.md)：完整使用手冊（部署、日常使用、題目匯入、評測）
-- [`usage.txt`](./usage.txt)：最短版離線使用說明
+- [`docs/usage.txt`](./docs/usage.txt)：最短版離線使用說明
 - [`USAGE.md`](./USAGE.md)：`claw` CLI 與 Rust workspace 用法
 - [`local_ai/README.md`](./local_ai/README.md)：離線 bundle 細節、架構與疑難排解
 - [`rust/README.md`](./rust/README.md)：Rust workspace、crate 分工與開發入口

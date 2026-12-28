@@ -1,0 +1,1 @@
+Define a structure for an axis-aligned rectangle that stores its left, bottom, right and top coordinates as doubles. Write a function that receives two rectangles and returns the area they share, or 0 when they do not overlap. Write main to read the four coordinates of each rectangle and print the shared area with 2 digits after the decimal point.

@@ -21,8 +21,8 @@
       "keyword": true
     }
   },
-  "c_exam_2026_strict_seeded": {
-    "dataset": "c_exam_2026",
+  "custom_c_v1_strict_seeded": {
+    "dataset": "custom_c_v1",
     "model": "qwen3b_local",
     "prompt_profile": "strict_code_only_v2_seeded",
     "scoring": {

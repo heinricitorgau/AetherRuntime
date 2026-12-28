@@ -421,8 +421,8 @@ python local_ai/ingest/prepare_training.py --fill-answers C:\path\to\answers
 
 ### 5.1 C Exam Offline Eval Pack
 
-`local_ai/eval_cases/c_exam/` 已整理 2021-2026 C programming 題目為離線 eval
-cases（含 2026 兩份考卷共 9 題，見 4.4）。這不訓練模型、不增加模型大小；只用本地
+`local_ai/eval_cases/c_exam/` 已整理 2021-2025 C programming 改寫題為離線 eval
+cases，另有 9 題自編題（`custom_*`）。這不訓練模型、不增加模型大小；只用本地
 模型產生答案，再用 Python 標準庫和本機 `cc/gcc/clang` 做 smoke test。
 
 ```bash

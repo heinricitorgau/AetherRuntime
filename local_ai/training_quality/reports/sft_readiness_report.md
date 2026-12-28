@@ -1,11 +1,11 @@
 # SFT Readiness Report
 
-**Timestamp**: 2026-05-20T19:30:25+00:00
-**Overall**: PASS — READY FOR SFT
+**Timestamp**: 2026-12-28T23:46:14+00:00
+**Overall**: FAIL — NOT READY FOR SFT
 
 ---
 
-## Dataset: PASS
+## Dataset: FAIL
 
 | Check | Status | Detail |
 |-------|:------:|--------|
@@ -13,9 +13,9 @@
 | sft_chatml.jsonl | PASS | found |
 | sft_alpaca.jsonl | PASS | found |
 | sft_instruction_output.jsonl | PASS | found |
-| total_records | PASS | 41 (need >= 40) |
+| total_records | FAIL | 16 (need >= 40) |
 | code_generation | PASS | 16 (need >= 16) |
-| concept_summary | PASS | 25 (need >= 25) |
+| concept_summary | FAIL | 0 (need >= 25) |
 
 ## Semantic: PASS
 
@@ -51,4 +51,6 @@
 
 ---
 
-**READY_FOR_SFT = true**
+**READY_FOR_SFT = false**
+
+Fix the failing checks above before starting SFT / LoRA training.

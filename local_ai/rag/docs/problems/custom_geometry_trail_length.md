@@ -1,0 +1,1 @@
+A hiking trail is a list of points joined by straight segments. Define a structure for a point, then write a program that reads the number of points n (2 <= n <= 100) and the x and y coordinates of each point. Print the total length of the trail and the length of its longest segment, each with 2 digits after the decimal point.

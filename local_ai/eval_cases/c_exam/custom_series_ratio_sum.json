@@ -1,0 +1,36 @@
+{
+  "id": "custom_series_ratio_sum",
+  "year": 2026,
+  "exam": "custom",
+  "points": 10,
+  "topic": "Series Calculation - Ratio Sum",
+  "difficulty": "easy",
+  "prompt": "Write a function that receives an integer n and returns S(n), the sum of k / (k + 2) for k = 1 to n, as a double. Write main to read n, call the function, and print the result with 6 digits after the decimal point.",
+  "required_features": [
+    "Define a function that returns a double",
+    "Avoid integer division",
+    "Print 6 digits after the decimal point"
+  ],
+  "sample_input": "5",
+  "expected_behavior": {
+    "output_contains": [
+      "2.814286"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "for",
+      "double"
+    ]
+  }
+}

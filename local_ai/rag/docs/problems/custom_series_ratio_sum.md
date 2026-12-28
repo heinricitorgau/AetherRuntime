@@ -1,0 +1,1 @@
+Write a function that receives an integer n and returns S(n), the sum of k / (k + 2) for k = 1 to n, as a double. Write main to read n, call the function, and print the result with 6 digits after the decimal point.

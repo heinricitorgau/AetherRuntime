@@ -1,0 +1,37 @@
+{
+  "id": "custom_series_digit_growth",
+  "year": 2026,
+  "exam": "custom",
+  "points": 14,
+  "topic": "Arrays and Functions - Digit Growth",
+  "difficulty": "medium",
+  "prompt": "A digit-growth sequence starts with a positive integer. Every later value is the previous value plus the sum of the previous value's decimal digits; for example, 14 is followed by 14 + 1 + 4 = 19.\n\nWrite three functions: one returns the digit sum of an integer, one fills an array with the first n values of the sequence, and one returns the average of an array. Write main to read the starting value and n (n <= 50), print the array on one line separated by spaces, and print the average with 2 digits after the decimal point.",
+  "required_features": [
+    "Write a digit sum function",
+    "Fill an array using the previous element",
+    "Compute the average with a function"
+  ],
+  "sample_input": "7 6",
+  "expected_behavior": {
+    "output_contains": [
+      "7 14 19 29 40 44",
+      "25.50"
+    ],
+    "output_format": "see prompt",
+    "must_compile": true,
+    "must_run": true
+  },
+  "checker_rules": {
+    "compile_required": true,
+    "runtime_required": true,
+    "input_method": "stdin",
+    "output_method": "stdout",
+    "timeout_seconds": 5,
+    "keywords": [
+      "scanf",
+      "printf",
+      "for",
+      "%"
+    ]
+  }
+}
