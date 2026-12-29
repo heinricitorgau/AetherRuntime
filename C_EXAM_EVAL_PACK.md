@@ -18,6 +18,16 @@
 - `c-midterm-programming-2025.pdf`: 4 cases
 
 這些 PDF 未取得公開授權，已從 repo 移除；此處只記錄 case 的出處。
+移除前的 2022 與 2023 兩份 PDF 是內容完全相同的同一個檔案，因此 2023 年 case 的年份標示未經證實。
+
+另有 `local_ai/eval_cases/c_exam2/cases.json`：16 個 case，改寫自 2021–2024 年的 exam2 考題。
+
+### 授權狀態
+
+- 上述改寫 case 保留了原考題的題型與小題結構，尚未取得出題者授權；保留它們是為了讓既有 benchmark 結果可以比較。
+- 根目錄的 MIT License 不代表對原考題內容的授權。
+- 出題者若有異議，應移除這些 case 及其在 RAG、訓練與 retry 資料中的副本。
+- `custom_*` case 為自編題，不受此限。
 
 ## 使用
 
