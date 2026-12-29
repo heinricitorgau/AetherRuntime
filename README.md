@@ -35,8 +35,10 @@ I also made small changes to upstream code: three commits touch the Rust sources
 To check these numbers: `git shortlog -sn 8c4806e` and
 `git log --format='%h %an %s' -- <path>`.
 
-The project is under the MIT License; [`LICENSE`](./LICENSE) keeps the upstream
-copyright notice alongside mine.
+The project is under the MIT License. Upstream had no `LICENSE` file at the fork
+point and declared `license = "MIT"` in `rust/Cargo.toml`. I added
+[`LICENSE`](./LICENSE) (`87f4c67`), which names the UltraWorkers and Claw Code
+contributors as well as me as copyright holders.
 
 ## Quick Demo
 
