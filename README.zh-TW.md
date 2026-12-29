@@ -31,7 +31,8 @@
 
 驗證方式：`git shortlog -sn 8c4806e`，以及 `git log --format='%h %an %s' -- <路徑>`。
 
-本專案採用 MIT License；[`LICENSE`](./LICENSE) 同時保留上游與我的著作權聲明。
+本專案採用 MIT License。fork 當時上游沒有 `LICENSE` 檔，只在 `rust/Cargo.toml` 標示 `license = "MIT"`；
+[`LICENSE`](./LICENSE) 由我加入（`87f4c67`），同時列出上游（UltraWorkers and Claw Code contributors）與我的著作權聲明。
 
 ## 快速展示
 

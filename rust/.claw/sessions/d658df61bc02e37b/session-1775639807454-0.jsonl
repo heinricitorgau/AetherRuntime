@@ -1,3 +1,0 @@
-{"created_at_ms":1775639807454,"session_id":"session-1775639807454-0","type":"session_meta","updated_at_ms":1775639807454,"version":1}
-{"text":"explain this Rust workspace","timestamp_ms":1775640018837,"type":"prompt_history"}
-{"message":{"blocks":[{"text":"explain this Rust workspace","type":"text"}],"role":"user"},"type":"message"}

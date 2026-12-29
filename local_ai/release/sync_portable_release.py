@@ -48,6 +48,7 @@ TOP_LEVEL_FILES = {
     "CLAUDE.md",
     "C_EXAM_EVAL_PACK.md",
     "Containerfile",
+    "LICENSE",
     "OFFLINE_ENHANCEMENT_REPORT.md",
     "PARITY.md",
     "PHILOSOPHY.md",
